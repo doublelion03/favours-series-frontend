@@ -36,8 +36,13 @@ export const getMe = () => api.get('/auth/me')
 export const getCategories = () => api.get('/categories')
 
 // Products
-export const getProducts = (params?: { category?: string; search?: string; page?: number; limit?: number }) =>
-  api.get('/products', { params })
+export const getProducts = (params?: {
+  category?: string
+  search?: string
+  featured?: boolean
+  page?: number
+  limit?: number
+}) => api.get('/products', { params })
 
 export const getProductBySlug = (slug: string) => api.get(`/products/${slug}`)
 
