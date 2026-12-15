@@ -5,7 +5,7 @@
  */
 
 import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useCart } from '../../contexts/CartContext'
 import { useAuth } from '../../contexts/AuthContext'
 import { createOrder } from '../../services/api'
@@ -13,7 +13,6 @@ import { createOrder } from '../../services/api'
 export default function CheckoutPage() {
   const { items, totalAmount, clearCart } = useCart()
   const { user } = useAuth()
-  const navigate = useNavigate()
 
   const [form, setForm] = useState({
     fullName: '',
